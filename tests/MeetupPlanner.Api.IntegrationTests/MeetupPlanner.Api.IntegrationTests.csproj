@@ -12,12 +12,12 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
 
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.1.0" />
     <PackageReference Include="NSubstitute" Version="6.2.0" />
     <PackageReference Include="Shouldly" Version="4.3.0" />
-    <PackageReference Include="TUnit" Version="1.87.12" />
-    <PackageReference Include="TUnit.AspNetCore" Version="1.87.12" />
+    <PackageReference Include="TUnit" Version="1.96.0" />
+    <PackageReference Include="TUnit.AspNetCore" Version="1.96.0" />
   </ItemGroup>
 
   <ItemGroup>

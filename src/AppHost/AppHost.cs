@@ -1,5 +1,10 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
+var tenantId = builder.AddParameter("meetupplanner-tenant-id");
+var apiClientId = builder.AddParameter("meetupplanner-api-client-id");
+
+var entraApi = builder.AddExistingEntraIdApplication("meetupplanner-api", tenantId, apiClientId);
+
 // Add a SQL Server container
 var sqlServer = builder.AddSqlServer("sqlserver", port: 1433)
     .WithDataVolume("meetuppplanner")
@@ -10,20 +15,6 @@ var database = sqlServer.AddDatabase("MeetupPlannerDb", "MeetupPlanner");
 
 // Add a database connection string
 var dbConnectionString = builder.AddConnectionString("MeetupPlanner");
-
-// Keycloak
-var keycloakdUsername = builder.AddParameter("username");
-var keycloakPassword = builder.AddParameter("password", secret: true);
-var openIDConnectSettingsClientSecret = builder.AddParameter("OpenIDConnectSettingsClientSecret", secret: true);
-
-var keycloak = builder.AddKeycloak("keycloak", port:8080, adminUsername: keycloakdUsername, adminPassword: keycloakPassword)
-    .WithDataVolume("meetupplanner-datavolume")
-    .WithOtlpExporter()
-    .WithLifetime(ContainerLifetime.Persistent)
-    .WithRealmImport("../../config/keycloak");
-
-keycloakdUsername.WithParentRelationship(keycloak);
-keycloakPassword.WithParentRelationship(keycloak);
 
 var storage = builder.AddAzureStorage("assetStorage")
     .RunAsEmulator(c => {
@@ -36,7 +27,7 @@ var storage = builder.AddAzureStorage("assetStorage")
 var api = builder.AddDotnetProject("api", "../MeetupPlanner.Api")
     .WaitFor(dbConnectionString)
     .WithReference(dbConnectionString)
-    .WithReference(keycloak)
+    .WithReference(entraApi)
     .WithReference(database)
     .WaitFor(database);
 
@@ -49,10 +40,10 @@ var adminWeb = builder.AddViteApp("admin-frontend", "../MeetupPlanner.AdminReact
 
 var bff = builder.AddDotnetProject("bff", "../MeetupPlanner.Bff")
     .WithReference(api)
-    .WithReference(keycloak).WaitFor(keycloak)
+    .WithReference(entraApi)
     .WithReference(adminWeb)
     .WithReference(storage).WaitFor(storage)
-    .WithEnvironment("OpenIDConnectSettings__ClientSecret", openIDConnectSettingsClientSecret)
+    //.WithEnvironment("OpenIDConnectSettings__ClientSecret", openIDConnectSettingsClientSecret)
     .WithExternalHttpEndpoints();
 
 adminWeb.WithReference(bff);

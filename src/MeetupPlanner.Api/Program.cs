@@ -1,6 +1,7 @@
 using Infinity.Toolkit.Azure;
 using MeetupPlanner.Api.ExceptionHandlers;
 using Microsoft.AspNetCore.Http.Json;
+using Microsoft.Identity.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,32 +16,10 @@ if (builder.Environment.IsDevelopment())
 // Add services to the container.
 builder.AddFeatureModules();
 builder.Services.AddHttpContextAccessor();
-//builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration, "AzureAd");
 builder.Services.AddAuthentication()
-        .AddKeycloakJwtBearer("keycloak", realm: "meetupplanner", options =>
-        {
-            options.Authority = "https+http://keycloak/realms/meetupplanner";
-            options.Audience = "meetupplanner-api";
-            options.RequireHttpsMetadata = false;
+    .AddMicrosoftIdentityWebApi(builder.Configuration.GetSection("AzureAd"));
 
-            options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
-            {
-                ValidIssuers =
-                [
-                    "http://keycloak/realms/meetupplanner",
-                    "https://keycloak/realms/meetupplanner"
-                ]
-            };
-        });
-
-//.AddJwtBearer(options =>
-//{
-//    options.Authority = "https://keycloak-apphost.dev.localhost:49190/realms/meetupplanner";
-//    options.Audience = "meetupplanner-api";
-//    options.RequireHttpsMetadata = false;
-//});
-
-builder.Services.AddAuthorizationBuilder();
+//builder.Services.AddAuthorizationBuilder();
 
 builder.Services.AddProblemDetails(options =>
     options.CustomizeProblemDetails = ctx =>
@@ -80,7 +59,7 @@ app.UseCors("AllowAll");
 app.MapDefaultEndpoints();
 
 // Configure the HTTP request pipeline.
-//app.UseHttpsRedirection();
+app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 

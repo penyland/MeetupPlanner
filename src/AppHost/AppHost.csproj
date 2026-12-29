@@ -9,17 +9,19 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
-    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
-    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="17.0.0" />
-    <PackageReference Include="Aspire.Hosting.Javascript" Version="17.0.0" />
-    <PackageReference Include="Aspire.Hosting.Keycloak" Version="17.0.0-preview.1.26567.5" />
-    <PackageReference Include="Aspire.Hosting.SqlServer" Version="17.0.0" />
-    <PackageReference Include="Aspire.Hosting.Yarp" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Azure.EntraId" Version="17.0.2-preview.1.26615.6" />
+    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Javascript" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.SqlServer" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Yarp" Version="17.0.2" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
   <ItemGroup Label="CommunityToolkit">
-    <PackageReference Include="CommunityToolkit.Aspire.Hosting.McpInspector" Version="17.0.0" />
+    <PackageReference Include="CommunityToolkit.Aspire.Hosting.McpInspector" Version="17.0.1-beta.1240" />
   </ItemGroup>
 
 </Project>
